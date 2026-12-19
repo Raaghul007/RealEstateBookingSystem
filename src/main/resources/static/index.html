@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Property Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Real Estate</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="login.html">Customer Login</a>
+        <a href="register.html">Register</a>
+        <a href="admin-login.html">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Find Your Perfect Property</h1>
+        <p>
+            Explore, discover and book your dream property
+            with our Real Estate Property Booking System.
+        </p>
+        <a href="#properties" class="btn">Explore Properties</a>
+    </div>
+</section>
+
+<section class="search-section">
+    <h2>Find Properties</h2>
+
+    <form id="searchForm" class="search-form">
+        <input
+            type="text"
+            id="searchLocation"
+            placeholder="Enter property location"
+        >
+        <button type="submit" class="btn">Search</button>
+    </form>
+</section>
+
+<section class="section" id="properties">
+    <h2>Featured Properties</h2>
+    <p>Explore properties that match your lifestyle.</p>
+
+    <div id="propertyContainer" class="property-grid">
+        <p>Loading properties...</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Real Estate Property Booking System. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/properties.js"></script>
+</body>
+</html>

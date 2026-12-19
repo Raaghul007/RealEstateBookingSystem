@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Real Estate</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main class="auth-container">
+    <form id="registerForm" class="auth-card">
+        <h2>Create Customer Account</h2>
+        <p>Register to explore and book properties.</p>
+
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" required
+               placeholder="Enter your full name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required
+               placeholder="Enter your email">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required minlength="8"
+               placeholder="Create a password">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required
+               placeholder="Enter your phone number">
+
+        <label for="address">Address</label>
+        <textarea id="address" required
+                  placeholder="Enter your address"></textarea>
+
+        <button type="submit" class="btn btn-full">Register</button>
+
+        <p class="form-footer">
+            Already registered?
+            <a href="login.html">Login here</a>
+        </p>
+    </form>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

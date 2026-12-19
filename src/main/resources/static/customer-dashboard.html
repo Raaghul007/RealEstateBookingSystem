@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Real Estate</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </nav>
+</header>
+
+<main class="section">
+    <h1>Customer Dashboard</h1>
+
+    <div class="dashboard-welcome">
+        <h3>Welcome Back!</h3>
+        <p id="customerEmail"></p>
+        <a href="index.html" class="btn">Explore Properties</a>
+    </div>
+
+    <section>
+        <h2>My Bookings</h2>
+        <div id="bookingContainer">
+            Loading your bookings...
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Real Estate Property Booking System.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/booking.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const email = localStorage.getItem("email");
+
+    document.getElementById("customerEmail").textContent =
+        email || "Customer";
+});
+</script>
+
+</body>
+</html>

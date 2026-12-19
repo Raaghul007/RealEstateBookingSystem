@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Real Estate Admin</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </nav>
+</header>
+
+<main class="section" id="adminDashboard">
+
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <span id="adminEmail"></span></p>
+
+    <h2>System Statistics</h2>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h3>Total Customers</h3>
+            <p id="totalCustomers">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Properties</h3>
+            <p id="totalProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Available Properties</h3>
+            <p id="availableProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Booked Properties</h3>
+            <p id="bookedProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <p id="totalBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Bookings</h3>
+            <p id="pendingBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Confirmed Bookings</h3>
+            <p id="confirmedBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Payments</h3>
+            <p id="totalPayments">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Successful Payments</h3>
+            <p id="successfulPayments">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Revenue</h3>
+            <p id="totalRevenue">₹0</p>
+        </div>
+    </div>
+
+    <section class="admin-section">
+        <h2>Add New Property</h2>
+
+        <form id="propertyForm" class="form-grid">
+
+            <input type="text" id="title" required
+                   placeholder="Property Title">
+
+            <select id="propertyType" required>
+                <option value="">Select Property Type</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial</option>
+            </select>
+
+            <input type="number" id="price" required min="1"
+                   placeholder="Price">
+
+            <input type="text" id="location" required
+                   placeholder="Location">
+
+            <input type="number" id="bedrooms" required min="0"
+                   placeholder="Bedrooms">
+
+            <input type="number" id="bathrooms" required min="0"
+                   placeholder="Bathrooms">
+
+            <input type="number" id="area" required min="1"
+                   placeholder="Area in sq.ft">
+
+            <textarea id="description" required
+                      placeholder="Property Description"></textarea>
+
+            <button type="submit" class="btn">Add Property</button>
+        </form>
+    </section>
+
+    <section class="admin-section">
+        <h2>Upload Property Image</h2>
+
+        <form id="imageUploadForm" class="form-grid">
+            <input type="number" id="imagePropertyId" required min="1"
+                   placeholder="Enter Property ID">
+
+            <input type="file" id="propertyImageFile" required
+                   accept=".jpg,.jpeg,.png,.webp">
+
+            <button type="submit" class="btn">Upload Image</button>
+        </form>
+    </section>
+
+    <section class="admin-section">
+        <h2>Manage Properties</h2>
+        <div id="adminPropertyList"></div>
+    </section>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const email = localStorage.getItem("email");
+    const element = document.getElementById("adminEmail");
+
+    if (element) {
+        element.textContent = email || "Admin";
+    }
+});
+</script>
+
+</body>
+</html>
